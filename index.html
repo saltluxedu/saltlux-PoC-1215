@@ -1,3 +1,18 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -930,7 +945,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
         <h3>내 실습 계정 확인</h3>
         <p>본인에게 배정된 교육용 계정을 확인해 주세요.</p>
 
-        <a class="button account-button" data-link="accounts" data-live-label="내 계정 확인 ↗" aria-disabled="true" tabindex="-1">내 계정 확인 · 안내 예정</a>
+        <a class="button account-button" data-link="accounts" data-live-label="내 계정 확인 ↗" href="https://docs.google.com/spreadsheets/d/15imROv9F4xMUFnhMlBmpkIibloUOJX0zlurP7P1D5IM/edit?gid=1549098509#gid=1549098509" target="_blank" rel="noopener noreferrer">내 계정 확인 ↗</a>
       </article>
 
     </div>
@@ -1270,7 +1285,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
       <p>더 나은 교육을 위해 소중한 의견을 남겨 주세요.</p>
     </div>
 
-    <a class="button survey-link" data-link="survey" data-live-label="만족도 조사 참여하기 ↗" aria-disabled="true" tabindex="-1">만족도 조사 참여하기 · 안내 예정</a>
+    <a class="button survey-link" data-link="survey" data-live-label="만족도 조사 참여하기 ↗" href="https://docs.google.com/forms/d/e/1FAIpQLSewNrneunel4xjbS7qseLITypgH7UnAZzbol_wnRd8SSkWLJQ/viewform?usp=header" target="_blank" rel="noopener noreferrer">만족도 조사 참여하기 ↗</a>
   </section>
 
   <!-- 문의 -->
@@ -1298,8 +1313,8 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
   // 실습 계정 링크는 수강생별 접근 권한을 확인한 후 등록하세요.
   const CLASS_LINKS = {
     materials: "", // 강사님 교육자료 링크
-    accounts: "",  // 실습 계정 확인 링크
-    survey: ""     // 교육 만족도 조사 링크
+    accounts: "https://docs.google.com/spreadsheets/d/15imROv9F4xMUFnhMlBmpkIibloUOJX0zlurP7P1D5IM/edit?gid=1549098509#gid=1549098509",  // 실습 계정 확인 링크
+    survey: "https://docs.google.com/forms/d/e/1FAIpQLSewNrneunel4xjbS7qseLITypgH7UnAZzbol_wnRd8SSkWLJQ/viewform?usp=header"     // 교육 만족도 조사 링크
   };
 
   document.querySelectorAll("a[data-link]").forEach(function (link) {
@@ -1324,3 +1339,6 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
 
 
 
+
+
+⋮⋮⋮⋮
