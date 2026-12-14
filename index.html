@@ -5,14 +5,6 @@
 
 
 
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -937,7 +929,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
           강의와 실습에 사용할 자료를 확인해 주세요.
         </p>
 
-        <a class="button account-button" data-link="materials" data-live-label="교육자료 열기 ↗" aria-disabled="true" tabindex="-1">교육자료 바로가기 · 안내 예정</a>
+        <a class="button account-button" href="./poc-training-materials.pdf" target="_blank" rel="noopener noreferrer">교육자료 열기 ↗</a>
       </article>
 
       <article class="card account-card resource-card">
@@ -1312,7 +1304,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
      ========================================================= */
   // 실습 계정 링크는 수강생별 접근 권한을 확인한 후 등록하세요.
   const CLASS_LINKS = {
-    materials: "", // 강사님 교육자료 링크
+    // 교육자료 PPT는 위 교육자료 버튼의 상대경로로 연결됩니다.
     accounts: "https://docs.google.com/spreadsheets/d/15imROv9F4xMUFnhMlBmpkIibloUOJX0zlurP7P1D5IM/edit?gid=1549098509#gid=1549098509",  // 실습 계정 확인 링크
     survey: "https://docs.google.com/forms/d/e/1FAIpQLSewNrneunel4xjbS7qseLITypgH7UnAZzbol_wnRd8SSkWLJQ/viewform?usp=header"     // 교육 만족도 조사 링크
   };
@@ -1339,6 +1331,3 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
 
 
 
-
-
-⋮⋮⋮⋮
