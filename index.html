@@ -1,10 +1,4 @@
 
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -14,9 +8,8 @@
 <title>Claude Code 기반 AI 업무 자동화 및 PoC 개발 실무 3기 | 솔트룩스 교육 운영 안내</title>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
 <style>
-
-
 :root {
   --ink: #332821;
   --muted: #695C53;
@@ -280,6 +273,19 @@ p {
 .account-button:hover,
 .survey-link:hover {
   background: #F2AC73;
+}
+
+/* 교육자료 및 실습파일 버튼 */
+
+.resource-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.resource-actions .account-button {
+  margin-top: 0;
 }
 
 .resource-help {
@@ -854,24 +860,43 @@ footer p {
   }
 
   details::details-content {
-    display:block;
+    display: block;
   }
 }
 
-/* PoC 3기: 링크가 등록되기 전에는 버튼 비활성화 */
 a[data-link][aria-disabled="true"] {
   cursor: default;
   background: #F5E7DC;
   border: 1px solid var(--line);
   color: var(--muted);
 }
-a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
-.hero h1 { overflow-wrap: break-word; }
-.resource-card .button { max-width: 100%; text-align: center; }
-.button { font-family: inherit; }
+
+a[data-link][aria-disabled="true"]:hover {
+  background: #F5E7DC;
+}
+
+.hero h1 {
+  overflow-wrap: break-word;
+}
+
+.resource-card .button {
+  max-width: 100%;
+  text-align: center;
+}
+
+.button {
+  font-family: inherit;
+}
+
 @media (max-width: 767px) {
-  .course-time:empty { display: none; }
-  .survey-link { white-space: normal; text-align: center; }
+  .course-time:empty {
+    display: none;
+  }
+
+  .survey-link {
+    white-space: normal;
+    text-align: center;
+  }
 }
 </style>
 </head>
@@ -888,6 +913,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
 <main id="main" class="page">
 
   <!-- 메인 제목 -->
+
   <section class="hero">
     <span class="eyebrow">Saltlux · 공개교육</span>
 
@@ -901,6 +927,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
   </section>
 
   <!-- 상단 메뉴 -->
+
   <nav aria-label="교육 안내 목차">
     <a href="#resources">교육자료·계정</a>
     <a href="#overview">교육개요</a>
@@ -913,6 +940,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
   </nav>
 
   <!-- 교육자료 및 실습 계정 -->
+
   <section id="resources">
     <div class="heading">
       <p class="kicker">CLASS RESOURCES</p>
@@ -925,19 +953,43 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
       <article class="card soft resource-card">
         <span class="resource-label">교육자료</span>
         <h3>강사님 교육자료</h3>
+
         <p>
-          강의와 실습에 사용할 자료를 확인해 주세요.
+          강의자료를 확인하고 실습에 필요한 ZIP 파일을 다운로드해 주세요.
         </p>
 
-        <a class="button account-button" href="./poc-training-materials.pdf" target="_blank" rel="noopener noreferrer">교육자료 열기 ↗</a>
+        <div class="resource-actions">
+
+          <a class="button account-button"
+             href="./poc-training-materials.pdf"
+             target="_blank"
+             rel="noopener noreferrer">
+            교육자료 열기 ↗
+          </a>
+
+          <a class="button account-button"
+             href="./course-lab.zip"
+             download="course-lab.zip">
+            실습파일 다운로드 (ZIP) ↓
+          </a>
+
+        </div>
       </article>
 
       <article class="card account-card resource-card">
         <span class="resource-label">실습 계정</span>
         <h3>내 실습 계정 확인</h3>
+
         <p>본인에게 배정된 교육용 계정을 확인해 주세요.</p>
 
-        <a class="button account-button" data-link="accounts" data-live-label="내 계정 확인 ↗" href="https://docs.google.com/spreadsheets/d/15imROv9F4xMUFnhMlBmpkIibloUOJX0zlurP7P1D5IM/edit?gid=1549098509#gid=1549098509" target="_blank" rel="noopener noreferrer">내 계정 확인 ↗</a>
+        <a class="button account-button"
+           data-link="accounts"
+           data-live-label="내 계정 확인 ↗"
+           href="https://docs.google.com/spreadsheets/d/15imROv9F4xMUFnhMlBmpkIibloUOJX0zlurP7P1D5IM/edit?gid=1549098509#gid=1549098509"
+           target="_blank"
+           rel="noopener noreferrer">
+          내 계정 확인 ↗
+        </a>
       </article>
 
     </div>
@@ -949,6 +1001,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
   </section>
 
   <!-- 교육개요 -->
+
   <section id="overview">
     <div class="heading">
       <p class="kicker">01 · OVERVIEW</p>
@@ -960,14 +1013,17 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
         <dt>교육 일정</dt>
         <dd>2026년 12월 15일(화)<br>09:00–17:00 · 총 7시간</dd>
       </div>
+
       <div>
         <dt>교육 유형</dt>
         <dd>공개교육 · 오프라인 실습</dd>
       </div>
+
       <div>
         <dt>강사</dt>
         <dd>강보경 강사</dd>
       </div>
+
       <div>
         <dt>교육 장소</dt>
         <dd>
@@ -979,6 +1035,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
   </section>
 
   <!-- 교육 전 준비사항 -->
+
   <section id="prepare">
     <div class="heading">
       <p class="kicker">02 · BEFORE CLASS</p>
@@ -1008,124 +1065,85 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
   </section>
 
   <!-- 커리큘럼 -->
+
   <section id="curriculum">
- <div class="heading">
-  <p class="kicker">
-   03 · CURRICULUM
-  </p>
-  <h2>
-   교육 커리큘럼
-  </h2>
- </div>
- <details class="course-part">
-  <summary>
-   <span class="course-no">
-    01
-   </span>
-   <span class="course-title">
-    AI 기초 개념 및 주요 용어
-   </span>
-   <span class="course-time">
-   </span>
-   <b aria-hidden="true">
-    +
-   </b>
-  </summary>
-  <div class="part-body">
-   <ul>
-    <li>
-     생성형 AI 종류 비교
-    </li>
-    <li>
-     구조화된 프롬프트 작성
-    </li>
-   </ul>
-  </div>
- </details>
- <details class="course-part">
-  <summary>
-   <span class="course-no">
-    02
-   </span>
-   <span class="course-title">
-    Claude Code 기반 업무 자동화
-   </span>
-   <span class="course-time">
-   </span>
-   <b aria-hidden="true">
-    +
-   </b>
-  </summary>
-  <div class="part-body">
-   <ul>
-    <li>
-     Claude Code와 MCP 이해
-    </li>
-    <li>
-     업무 자동화 실습
-    </li>
-   </ul>
-  </div>
- </details>
- <details class="course-part">
-  <summary>
-   <span class="course-no">
-    03
-   </span>
-   <span class="course-title">
-    문서·데이터 AI 자동화
-   </span>
-   <span class="course-time">
-   </span>
-   <b aria-hidden="true">
-    +
-   </b>
-  </summary>
-  <div class="part-body">
-   <ul>
-    <li>
-     보고서 자동 작성
-    </li>
-    <li>
-     AI 대시보드 생성
-    </li>
-   </ul>
-  </div>
- </details>
- <details class="course-part">
-  <summary>
-   <span class="course-no">
-    04
-   </span>
-   <span class="course-title">
-    AI 웹앱 PoC 구축
-   </span>
-   <span class="course-time">
-   </span>
-   <b aria-hidden="true">
-    +
-   </b>
-  </summary>
-  <div class="part-body">
-   <ul>
-    <li>
-     PoC 기획
-    </li>
-    <li>
-     AI API 연동
-    </li>
-    <li>
-     웹앱 배포
-    </li>
-   </ul>
-  </div>
- </details>
- <p class="fine">
-  ※ 교육 내용과 세부 일정은 교육 진행 상황에 따라 달라질 수 있습니다.
- </p>
-</section>
+    <div class="heading">
+      <p class="kicker">03 · CURRICULUM</p>
+      <h2>교육 커리큘럼</h2>
+    </div>
+
+    <details class="course-part">
+      <summary>
+        <span class="course-no">01</span>
+        <span class="course-title">AI 기초 개념 및 주요 용어</span>
+        <span class="course-time"></span>
+        <b aria-hidden="true">+</b>
+      </summary>
+
+      <div class="part-body">
+        <ul>
+          <li>생성형 AI 종류 비교</li>
+          <li>구조화된 프롬프트 작성</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="course-part">
+      <summary>
+        <span class="course-no">02</span>
+        <span class="course-title">Claude Code 기반 업무 자동화</span>
+        <span class="course-time"></span>
+        <b aria-hidden="true">+</b>
+      </summary>
+
+      <div class="part-body">
+        <ul>
+          <li>Claude Code와 MCP 이해</li>
+          <li>업무 자동화 실습</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="course-part">
+      <summary>
+        <span class="course-no">03</span>
+        <span class="course-title">문서·데이터 AI 자동화</span>
+        <span class="course-time"></span>
+        <b aria-hidden="true">+</b>
+      </summary>
+
+      <div class="part-body">
+        <ul>
+          <li>보고서 자동 작성</li>
+          <li>AI 대시보드 생성</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="course-part">
+      <summary>
+        <span class="course-no">04</span>
+        <span class="course-title">AI 웹앱 PoC 구축</span>
+        <span class="course-time"></span>
+        <b aria-hidden="true">+</b>
+      </summary>
+
+      <div class="part-body">
+        <ul>
+          <li>PoC 기획</li>
+          <li>AI API 연동</li>
+          <li>웹앱 배포</li>
+        </ul>
+      </div>
+    </details>
+
+    <p class="fine">
+      ※ 교육 내용과 세부 일정은 교육 진행 상황에 따라 달라질 수 있습니다.
+    </p>
+  </section>
 
   <!-- 교육장 이용 안내 -->
+
   <section id="venue">
     <div class="heading">
       <p class="kicker">04 · FACILITIES</p>
@@ -1136,6 +1154,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
     <div class="facility-grid">
 
       <!-- Wi-Fi -->
+
       <article class="facility">
 
         <h3>
@@ -1166,6 +1185,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
       </article>
 
       <!-- 정수기 및 쓰레기통 -->
+
       <article class="facility">
 
         <h3>
@@ -1181,6 +1201,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
       </article>
 
       <!-- 화장실 -->
+
       <article class="facility">
 
         <h3>
@@ -1196,6 +1217,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
       </article>
 
       <!-- 흡연 안내 -->
+
       <article class="facility">
 
         <h3>
@@ -1210,6 +1232,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
       </article>
 
       <!-- 사내카페 -->
+
       <article class="facility">
 
         <h3>
@@ -1229,6 +1252,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
   </section>
 
   <!-- 오시는 길 -->
+
   <section id="location">
     <div class="heading">
       <p class="kicker">05 · LOCATION</p>
@@ -1259,6 +1283,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
             <dt>개인 주차요금</dt>
             <dd>10분당 1,000원</dd>
           </div>
+
           <div>
             <dt>1일 최대</dt>
             <dd>48,000원</dd>
@@ -1270,6 +1295,7 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
   </section>
 
   <!-- 만족도 조사 -->
+
   <section id="survey" class="survey-panel">
     <div>
       <p class="kicker">SURVEY</p>
@@ -1277,10 +1303,18 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
       <p>더 나은 교육을 위해 소중한 의견을 남겨 주세요.</p>
     </div>
 
-    <a class="button survey-link" data-link="survey" data-live-label="만족도 조사 참여하기 ↗" href="https://docs.google.com/forms/d/e/1FAIpQLSewNrneunel4xjbS7qseLITypgH7UnAZzbol_wnRd8SSkWLJQ/viewform?usp=header" target="_blank" rel="noopener noreferrer">만족도 조사 참여하기 ↗</a>
+    <a class="button survey-link"
+       data-link="survey"
+       data-live-label="만족도 조사 참여하기 ↗"
+       href="https://docs.google.com/forms/d/e/1FAIpQLSewNrneunel4xjbS7qseLITypgH7UnAZzbol_wnRd8SSkWLJQ/viewform?usp=header"
+       target="_blank"
+       rel="noopener noreferrer">
+      만족도 조사 참여하기 ↗
+    </a>
   </section>
 
   <!-- 문의 -->
+
   <footer id="contact">
     <div>
       <p class="kicker">CONTACT</p>
@@ -1297,37 +1331,37 @@ a[data-link][aria-disabled="true"]:hover { background: #F5E7DC; }
   <p class="copyright">Saltlux · 교육 운영 안내</p>
 
 </main>
+
 <script>
-  /* =========================================================
-     운영자 수정 영역: 아래 따옴표 안에 실제 링크를 입력하세요.
-     입력하지 않은 링크는 "안내 예정" 상태로 표시됩니다.
-     ========================================================= */
-  // 실습 계정 링크는 수강생별 접근 권한을 확인한 후 등록하세요.
+  /* 운영자 수정 영역 */
+
   const CLASS_LINKS = {
-    // 교육자료 PPT는 위 교육자료 버튼의 상대경로로 연결됩니다.
-    accounts: "https://docs.google.com/spreadsheets/d/15imROv9F4xMUFnhMlBmpkIibloUOJX0zlurP7P1D5IM/edit?gid=1549098509#gid=1549098509",  // 실습 계정 확인 링크
-    survey: "https://docs.google.com/forms/d/e/1FAIpQLSewNrneunel4xjbS7qseLITypgH7UnAZzbol_wnRd8SSkWLJQ/viewform?usp=header"     // 교육 만족도 조사 링크
+    accounts: "https://docs.google.com/spreadsheets/d/15imROv9F4xMUFnhMlBmpkIibloUOJX0zlurP7P1D5IM/edit?gid=1549098509#gid=1549098509",
+    survey: "https://docs.google.com/forms/d/e/1FAIpQLSewNrneunel4xjbS7qseLITypgH7UnAZzbol_wnRd8SSkWLJQ/viewform?usp=header"
   };
 
   document.querySelectorAll("a[data-link]").forEach(function (link) {
     const value = CLASS_LINKS[link.dataset.link].trim();
+
     if (!value) return;
+
     try {
       const url = new URL(value);
+
       if (!["https:", "http:"].includes(url.protocol)) return;
+
       link.href = url.href;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.removeAttribute("aria-disabled");
       link.removeAttribute("tabindex");
       link.textContent = link.dataset.liveLabel;
+
     } catch (error) {
       console.warn("링크 주소를 확인해 주세요:", link.dataset.link);
     }
   });
 </script>
+
 </body>
 </html>
-
-
-
