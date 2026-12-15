@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -898,6 +897,23 @@ a[data-link][aria-disabled="true"]:hover {
     text-align: center;
   }
 }
+
+/* 실습용 API Key */
+.api-key-panel {
+  width: 100%;
+  min-width: 0;
+  margin-top: 16px;
+  padding: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.api-key-panel label { display: block; font-weight: 650; font-size: 13px; margin-bottom: 8px; }
+.api-key-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.api-key-value { flex: 1 1 180px; min-width: 0; width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 8px; font: 12px/1.5 monospace; color: var(--ink); background: var(--soft); }
+.api-key-row .button { cursor: pointer; margin: 0; padding: 8px 14px; }
+.api-key-panel .api-key-status { display: block; color: var(--muted); font-size: 12px; margin-top: 5px; }
+
 </style>
 </head>
 
@@ -973,6 +989,17 @@ a[data-link][aria-disabled="true"]:hover {
             실습파일 다운로드 (ZIP) ↓
           </a>
 
+        </div>
+
+        <div class="api-key-panel">
+          <label for="practice-api-key">OpenAI API Key · 실습용</label>
+          <div class="api-key-row">
+            <input id="practice-api-key" class="api-key-value" type="text"
+                   readonly spellcheck="false" autocomplete="off"
+                   value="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">
+            <button id="copy-api-key" class="button account-button" type="button">API Key 복사</button>
+          </div>
+          <span id="api-key-status" class="api-key-status" role="status" aria-live="polite"></span>
         </div>
       </article>
 
@@ -1361,7 +1388,25 @@ a[data-link][aria-disabled="true"]:hover {
       console.warn("링크 주소를 확인해 주세요:", link.dataset.link);
     }
   });
+
+  document.getElementById("copy-api-key").addEventListener("click", async function () {
+    const field = document.getElementById("practice-api-key");
+    const status = document.getElementById("api-key-status");
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = "API Key가 복사되었습니다.";
+    } catch (error) {
+      field.focus();
+      field.select();
+      status.textContent = "Ctrl+C를 눌러 복사해 주세요.";
+    }
+  });
+
 </script>
 
 </body>
 </html>
+
+
+
